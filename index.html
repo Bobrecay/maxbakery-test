@@ -584,7 +584,7 @@ const pickBox = (changeable, style) => `<div class="box pk" ${style ? `style="${
 function scDetails() {
   const fld = (k, type, ph, auto) => `<label class="fld ${st.bad[k] ? 'bad' : ''}"><span>${esc(t(k))}</span><input data-f="${k}" type="${type}" value="${esc(st[k])}" placeholder="${esc(ph || '')}" autocomplete="${auto}"><em>${esc(t(k === 'name' ? 'reqName' : k === 'email' ? (st.email.trim() ? 'reqEmail' : 'reqEmail0') : 'reqPhone'))}</em></label>`;
   return topBar(t('details'), 'pickup', true) + stepBar('details') + pickBox(true, 'margin-bottom:14px') + fld('name', 'text', '', 'name') + fld('email', 'email', '', 'email') + fld('phone', 'tel', '(416) 555-0123', 'tel') +
-   `<label class="fld"><span>${esc(t('notes'))}</span><textarea data-f="notes" rows="2">${esc(st.notes)}</textarea></label><label class="chk"><input type="checkbox" data-f="reminder" ${st.reminder ? 'checked' : ''}><span>${esc(t('rem'))}</span></label><label class="chk"><input type="checkbox" data-f="news" ${st.news ? 'checked' : ''}><span>${esc(t('news'))}<small class="opt">${esc(t('opt'))}</small></span></label>`;
+   `<label class="fld"><span>${esc(t('notes'))}</span><textarea data-f="notes" rows="2">${esc(st.notes)}</textarea></label><label class="chk"><input type="checkbox" data-f="reminder" ${st.reminder ? 'checked' : ''}><span>${esc(t('rem'))}</span></label><label class="chk"><input type="checkbox" data-f="news" ${st.news ? 'checked' : ''}><span>${esc(t('news'))}</span></label>`;
 }
 function summaryBox(cart) {
   const p = price(cart || cartQty());
