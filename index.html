@@ -127,6 +127,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .sp2{width:30px;height:30px;margin:0 auto 12px;border:4px solid #e6dcc0;border-top-color:var(--m);border-radius:50%;animation:spin .8s linear infinite}
 
 .sh{margin:18px 18px -8px;font-size:13px;font-weight:700;color:var(--mu);letter-spacing:.02em}
+
+.chk .opt{display:block;font-size:12px;color:var(--mu);font-weight:400;margin-top:1px}
 </style>
 </head>
 <body>
@@ -152,7 +154,7 @@ const S = {
   sub:'Subtotal',disc2:'Bun discount applied',saved:'You saved {s}',est:'Estimated total',
   pick:'Choose pickup time',pickT:'Pickup Date & Time',pickSub:'Choose a pickup date and time. You can place pre-orders up to 7 days ahead.',closed:'Closed',
   open:'Open',filling:'Filling Up',almost:'Limited Availability',full:'Full',cont:'Continue',
-  details:'Your Details',name:'Name',email:'Email',phone:'Phone',notes:'Notes (optional)',rem:'Email me a reminder at 7:00 AM on pickup day',news:'Send me news and offers from Max Bakery by email (optional)',
+  details:'Your Details',name:'Name',email:'Email',phone:'Phone',notes:'Notes (optional)',rem:'Email me a reminder at 7:00 AM on pickup day',news:"I'd like to receive news and special offers from Max Bakery by email.",opt:'Optional',
   pu:'Pickup',change:'Change',review:'Review Order',reviewT:'Order Summary',place:'Place Order',save:'Save Changes',
   placed:'Order Placed!',placedP:'Thank you for your pre-order. We will have your items ready at the selected time.',placedP2:'A confirmation email in English and Chinese is on its way. It includes a link to view, change, or cancel your order.',
   updated:'Order Updated!',updatedP:"Thank you! Your order has been successfully updated. We'll have your items ready at the selected pickup time.",updatedP2:'A confirmation email in English and Chinese is on its way with your updated order details.',
@@ -190,7 +192,7 @@ const S = {
   sub:'小計',disc2:'已套用麵包優惠',saved:'已節省 {s}',est:'預計總額',
   pick:'選擇取貨時間',pickT:'取貨日期及時間',pickSub:'請選擇日期及時間。現時可預訂未來 7 天。',closed:'休息',
   open:'有位',filling:'漸滿',almost:'供應有限',full:'已滿',cont:'繼續',
-  details:'你的資料',name:'姓名',email:'電郵',phone:'電話',notes:'備註（選填）',rem:'取貨當天早上 7:00 以電郵提醒我',news:'以電郵向我發送 Max Bakery 的最新消息及優惠（選填）',
+  details:'你的資料',name:'姓名',email:'電郵',phone:'電話',notes:'備註（選填）',rem:'取貨當天早上 7:00 以電郵提醒我',news:'我想以電郵收到 Max Bakery 的最新消息及特別優惠。',opt:'選填',
   pu:'取貨',change:'更改',review:'檢查訂單',reviewT:'訂單摘要',place:'確認訂購',save:'儲存更改',
   placed:'訂單已提交！',placedP:'多謝你的預訂，我們會於所選時間準備好你的麵包。',placedP2:'中英對照的確認電郵將很快送達，內附查看、更改或取消訂單的連結。',
   updated:'訂單已更新！',updatedP:'多謝！您的訂單已成功更新。我們會在所選的取貨時間備妥您的產品。',updatedP2:'載有更新後訂單詳情的中英對照確認電郵將很快送達。',
@@ -582,7 +584,7 @@ const pickBox = (changeable, style) => `<div class="box pk" ${style ? `style="${
 function scDetails() {
   const fld = (k, type, ph, auto) => `<label class="fld ${st.bad[k] ? 'bad' : ''}"><span>${esc(t(k))}</span><input data-f="${k}" type="${type}" value="${esc(st[k])}" placeholder="${esc(ph || '')}" autocomplete="${auto}"><em>${esc(t(k === 'name' ? 'reqName' : k === 'email' ? (st.email.trim() ? 'reqEmail' : 'reqEmail0') : 'reqPhone'))}</em></label>`;
   return topBar(t('details'), 'pickup', true) + stepBar('details') + pickBox(true, 'margin-bottom:14px') + fld('name', 'text', '', 'name') + fld('email', 'email', '', 'email') + fld('phone', 'tel', '(416) 555-0123', 'tel') +
-   `<label class="fld"><span>${esc(t('notes'))}</span><textarea data-f="notes" rows="2">${esc(st.notes)}</textarea></label><label class="chk"><input type="checkbox" data-f="reminder" ${st.reminder ? 'checked' : ''}><span>${esc(t('rem'))}</span></label><label class="chk"><input type="checkbox" data-f="news" ${st.news ? 'checked' : ''}><span>${esc(t('news'))}</span></label>`;
+   `<label class="fld"><span>${esc(t('notes'))}</span><textarea data-f="notes" rows="2">${esc(st.notes)}</textarea></label><label class="chk"><input type="checkbox" data-f="reminder" ${st.reminder ? 'checked' : ''}><span>${esc(t('rem'))}</span></label><label class="chk"><input type="checkbox" data-f="news" ${st.news ? 'checked' : ''}><span>${esc(t('news'))}<small class="opt">${esc(t('opt'))}</small></span></label>`;
 }
 function summaryBox(cart) {
   const p = price(cart || cartQty());
