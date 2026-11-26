@@ -359,11 +359,22 @@ function hideBusy() { busyN = Math.max(0, busyN - 1); if (!busyN) { const el = $
   const m = e.target.closest && e.target.closest('.md');
   if (!m || document.querySelector('.wt') || m.scrollHeight <= m.clientHeight) e.preventDefault();
 }, { passive: false }));
+let modalClose = null, modalPending = null;   // back gesture closes a popup instead of leaving the page
 function modal(o) {
   return new Promise(res => {
+    try { history.pushState({ n: (history.state && history.state.n) || 1, m: 1 }, ''); } catch (e) { /* ignore */ }
     const root = $('modalRoot'), bs = o.buttons || [{ label: t('ok'), v: true }];
     root.innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true"><h3>${esc(o.title || t('mHeads'))}</h3>${(o.paras || [o.text]).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}${(o.sug || []).map((s, i) => `<button class="sg" data-s="${i}"><span>${esc(s.label)}</span><span>›</span></button>`).join('')}<div class="bt">${bs.map((b, i) => `<button class="${b.g ? 'g' : ''}" data-i="${i}">${esc(b.label)}</button>`).join('')}</div></div></div>`;
-    const done = v => { root.innerHTML = ''; document.removeEventListener('keydown', onKey); res(v); };
+    let closed = false;
+    const done = (v, viaBack) => {
+      if (closed) return; closed = true;
+      root.innerHTML = ''; document.removeEventListener('keydown', onKey); modalClose = null;
+      if (viaBack) { res(v); return; }
+      // close the popup's history entry first, then continue, so the next screen change can't be undone by the pending 'back'
+      let fired = false; const fin = () => { if (fired) return; fired = true; modalPending = null; res(v); };
+      modalPending = fin; setTimeout(fin, 500); try { history.back(); } catch (e) { fin(); }
+    };
+    modalClose = v => done(v, true);
     const onKey = e => { if (e.key === 'Escape') done(null); };
     document.addEventListener('keydown', onKey);
     root.querySelectorAll('[data-i]').forEach(b => b.onclick = () => done(bs[+b.dataset.i].v));
@@ -486,6 +497,8 @@ function go(s, extra) {
 function showDone() { navStack.push({ s: 'done' }); history.pushState({ n: navStack.length }, ''); st.screen = 'done'; render(); scrollTo(0, 0); }
 function resetOrder() { st.q = {}; st.date = null; st.slot = null; st.notes = ''; st.news = false; st.result = null; st.flash = ''; st.gone = false; }
 addEventListener('popstate', e => {
+  if (modalPending) { modalPending(); return; }
+  if (modalClose) { modalClose(null); return; }
   const n = (e.state && e.state.n) || 1;
   while (navStack.length > n) navStack.pop();
   const cur = navStack[navStack.length - 1]; if (!cur) return;
