@@ -309,7 +309,7 @@ function statusOf(d, sd) {
   const mf = misfitsOf(d, sd, units);
   if (mf.length > cs.length / 2) return 'full';
   if (mf.length) return 'almost';
-  const r = Math.max(...cs.map(c => { const it = sd.items[c]; return it && it.cap ? (it.cap - it.remaining + units[c]) / it.cap : 1; }));
+  const r = Math.max(...cs.map(c => { const it = sd.items[c]; return it && it.cap ? (it.cap - it.remaining) / it.cap : 1; }));
   return r >= 0.85 ? 'almost' : r >= 0.6 ? 'filling' : 'open';
 }
 function maxCap(cap) { let m = 0; daysList().forEach(d => (d.slots || []).forEach(s => { if (s.items && s.items[cap]) m = Math.max(m, s.items[cap].cap); })); return m; }
